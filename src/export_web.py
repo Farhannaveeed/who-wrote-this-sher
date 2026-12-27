@@ -5,12 +5,15 @@ import numpy as np
 import pandas as pd
 
 from src import config
-from src.features import load_split
+from src.features import join_couplets, load_split
 from src.text_utils import make_key
 from src.train_models import load_chosen_model
 
 # Faiz and Firaq are still under copyright, so their couplets are not put on the website
 SHOWN_POETS = ['Mir', 'Ghalib', 'Iqbal', 'Dagh']
+
+# limits of the probability ranges, below 40%, 40 to 60% and so on
+SURENESS = [0.4, 0.6, 0.8]
 
 
 def write(name, data):
@@ -25,7 +28,15 @@ def table(name):
     return {'columns': list(df.columns), 'rows': [[i, *row] for i, row in zip(df.index, df.values.tolist())]}
 
 
-def export_results():
+def right_by_sureness(model, test):
+    # for answers in each range of probability, how many were right on the test set
+    proba = model.predict_proba(test.text)
+    right = model.classes_[proba.argmax(axis=1)] == test.poet.values
+    groups = np.digitize(proba.max(axis=1), SURENESS)
+    return [[int(right[groups == g].sum()), int((groups == g).sum())] for g in range(len(SURENESS) + 1)]
+
+
+def export_results(model, test):
     top = pd.read_csv(config.RESULTS_DIR / 'top_words.csv', encoding='utf-8-sig')
     with open(config.RESULTS_DIR / 'best_params.json') as f:
         chosen = json.load(f)['chosen_model']
@@ -39,6 +50,11 @@ def export_results():
         'confusion': table('confusion.csv'),
         'checks': table('split_checks.csv'),
         'topWords': {poet: list(top[poet]) for poet in config.POETS},
+    })
+    write('sureness.json', {
+        'limits': SURENESS,
+        'one': right_by_sureness(model, test),
+        'three': right_by_sureness(model, join_couplets(test, 3)),
     })
 
 
@@ -83,8 +99,9 @@ def key_number(key):
 def main():
     train, test = load_split()
     assert key_number(make_key(train.line1.iloc[0] + ' ' + train.line2.iloc[0])) == key_number(train.key.iloc[0])
-    export_results()
-    export_model(load_chosen_model(), len(train))
+    model = load_chosen_model()
+    export_results(model, test)
+    export_model(model, len(train))
     export_couplets(test)
     export_seen(train)
 
