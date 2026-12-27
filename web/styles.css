@@ -1,0 +1,69 @@
+@font-face { font-family: Nastaliq; src: url(fonts/nastaliq.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Alegreya; font-weight: 400; src: url(fonts/alegreya-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Alegreya; font-weight: 700; src: url(fonts/alegreya-700.woff2) format("woff2"); font-display: swap; }
+
+:root { --teal: #174a4c; --teal-dark: #103739; --gold: #e0b04f; --maroon: #8a2f2b; --ink: #1d2b2b; --line: #cfdad8; --soft: #eaf1ef; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 19px/1.55 Alegreya, Georgia, serif; color: var(--ink); background: #fff; font-variant-numeric: lining-nums; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 40px; color: var(--maroon); margin: 0 0 12px; }
+h3 { font-size: 25px; margin: 44px 0 8px; }
+p { max-width: 68ch; margin: 0 0 16px; }
+a { color: inherit; }
+button { font: 700 17px Alegreya, Georgia, serif; padding: 10px 16px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.top { background: var(--teal-dark); color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 14px max(24px, calc((100vw - 1160px) / 2)); }
+.top a { text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.brand { font-weight: 700; }
+nav { display: flex; gap: 22px; }
+
+.try { background: var(--teal); color: #fff; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; padding: 48px max(24px, calc((100vw - 1160px) / 2)) 56px; }
+.try h1 { font-size: 42px; margin: 0 0 12px; }
+textarea { display: block; width: 100%; padding: 10px 22px 18px; border: 0; background: #fff; color: var(--ink); font: 25px/2.35 Nastaliq, "Jameel Noori Nastaleeq", "Urdu Typesetting", serif; resize: vertical; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.main { background: var(--gold); border-color: var(--gold); color: #1d2b2b; }
+.try button:hover { background: #fff; color: var(--teal); border-color: #fff; }
+.note { min-height: 1.5em; margin: 0; }
+.poet-urdu { font: 84px/2 Nastaliq, serif; color: var(--gold); margin: -26px 0 0; min-height: 168px; text-align: left; }
+.poet-name { font-size: 27px; font-weight: 700; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 74px 1fr 58px; align-items: center; gap: 12px; margin: 7px 0; }
+.track { height: 12px; background: var(--teal-dark); }
+.fill { height: 100%; background: #9fc3bf; transition: width .35s; }
+.bar:first-child .fill { background: var(--gold); }
+.bar span:last-child { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.words { margin-top: 18px; }
+.words bdi { font: 20px/2.1 Nastaliq, serif; margin: 0 6px; }
+
+#results, #method { max-width: 1208px; margin: 0 auto; padding: 60px 24px 10px; }
+.switch { display: flex; flex-wrap: wrap; margin: 14px 0; }
+.switch button { border-color: var(--teal); color: var(--teal); margin-right: -1px; }
+.switch button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.scroll { overflow-x: auto; margin-bottom: 18px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: lining-nums tabular-nums; }
+th, td { padding: 9px 14px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-bottom: 2px solid var(--teal); }
+.chosen td { font-weight: 700; background: var(--soft); }
+.matrix { max-width: 800px; }
+.matrix td, .matrix thead th { text-align: center; }
+.matrix td:first-child, .matrix thead th:first-child { text-align: left; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+input[type="range"] { display: block; width: 100%; margin: 14px 0; accent-color: var(--teal); }
+.big { font-size: 34px; font-weight: 700; color: var(--teal); margin: 0; }
+.top-words { font: 27px/2.4 Nastaliq, serif; word-spacing: 14px; }
+.steps { max-width: 74ch; padding-left: 26px; }
+.steps li { margin-bottom: 10px; }
+footer { margin-top: 50px; background: var(--teal-dark); color: #fff; padding: 24px max(24px, calc((100vw - 1160px) / 2)); }
+footer p { margin: 0; max-width: none; }
+
+@media (max-width: 860px) {
+  .try, .two { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .try h1, h2 { font-size: 32px; }
+  textarea { font-size: 20px; padding: 8px 14px 14px; }
+  .poet-urdu { font-size: 60px; min-height: 120px; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fill { transition: none; } }

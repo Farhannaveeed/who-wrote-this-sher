@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Wrote This Sher?</title>
+<meta name="description" content="Paste an Urdu couplet and see which of six poets most likely wrote it.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/nastaliq.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#try">Who Wrote This Sher?</a>
+  <nav>
+    <a href="#results">Results</a>
+    <a href="#method">How it works</a>
+    <a href="https://github.com/Farhannaveeed/who-wrote-this-sher">Code</a>
+  </nav>
+</header>
+
+<main>
+<section id="try" class="try">
+  <div class="input-side">
+    <h1>Paste a sher and find its poet</h1>
+    <p>The model knows Mir, Ghalib, Iqbal, Faiz, Dagh and Firaq. Write each line in its own row. More couplets of the same ghazal give a better answer.</p>
+    <label for="text" class="hidden">Couplets in Urdu script</label>
+    <textarea id="text" dir="rtl" lang="ur" rows="4" spellcheck="false"></textarea>
+    <div class="buttons">
+      <button id="find" class="main">Find the poet</button>
+      <button data-random="1">Random couplet</button>
+      <button data-random="3">Random 3 couplets</button>
+      <button id="more" hidden>Add the next couplet</button>
+    </div>
+    <p id="note" class="note" role="status"></p>
+  </div>
+  <div class="answer" aria-live="polite">
+    <p id="poet-urdu" class="poet-urdu" lang="ur" dir="rtl"></p>
+    <p id="poet-name" class="poet-name">Loading the model</p>
+    <div id="bars"></div>
+    <p id="words" class="words"></p>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <h3>Five models on the same test ghazals</h3>
+  <p>One couplet has only about 16 words. The same models were also tested on three couplets of one ghazal joined together.</p>
+  <div class="switch" role="group" aria-label="Number of couplets">
+    <button data-table="one">One couplet</button>
+    <button data-table="three" aria-pressed="true">Three couplets</button>
+  </div>
+  <div class="scroll"><table id="models"></table></div>
+  <p>Naive Bayes, Logistic Regression and Linear SVM are almost the same. Logistic Regression was chosen because its probabilities had the lowest log loss in cross validation, and this page shows probabilities.</p>
+
+  <div class="two">
+    <div>
+      <h3>More text, better answer</h3>
+      <label for="count">Couplets given to the model: <b id="count-value">3</b></label>
+      <input id="count" type="range" min="1" max="6" value="3">
+      <p id="length" class="big"></p>
+      <p id="length-note"></p>
+    </div>
+    <div>
+      <h3>Words the model connects with each poet</h3>
+      <div id="poet-buttons" class="switch" role="group" aria-label="Poet"></div>
+      <p id="top-words" class="top-words" lang="ur" dir="rtl"></p>
+    </div>
+  </div>
+
+  <h3>Where it goes wrong</h3>
+  <p>Rows are the real poets and columns are the predicted ones, with three couplets. Dagh is the hardest, less than half of his are found.</p>
+  <div class="scroll"><table id="confusion" class="matrix"></table></div>
+</section>
+
+<section id="method">
+  <h2>How it works</h2>
+  <ol class="steps" start="0">
+    <li><b>Download.</b> Two public datasets from GitHub, <a href="https://github.com/Fizza-Rubab/Poet-Ghazal-Dataset">Poet-Ghazal-Dataset</a> and <a href="https://github.com/amir9ume/urdu_ghazals_rekhta">urdu_ghazals_rekhta</a>. Both were collected from rekhta.org.</li>
+    <li><b>Clean and merge.</b> Vowel marks, punctuation and the poets' pen names are removed. Couplets that are in both datasets are kept once.</li>
+    <li><b>Split and features.</b> A whole ghazal goes either to training or to testing, because its couplets share the same ending. The text becomes TF-IDF values of words, word pairs and groups of 2 to 5 letters.</li>
+    <li><b>Train and compare.</b> Five models are tuned with cross validation on the training ghazals only.</li>
+    <li><b>Evaluate.</b> The chosen model is checked for each poet, for more couplets and with other ways of splitting.</li>
+    <li><b>Website.</b> The results and the trained model are saved as JSON. This page runs the model in your browser.</li>
+  </ol>
+  <h3>What the merge added</h3>
+  <div class="scroll"><table id="merge"></table></div>
+  <p>For the first four poets the second dataset added only 33 couplets. Its main use is the two extra poets, Dagh and Firaq.</p>
+  <h3>Limits</h3>
+  <p>Any other poet still gets one of these six names. With a single couplet the answer is wrong about one time in three. Couplets of Faiz and Firaq are not in the random list because their poems are still under copyright.</p>
+</section>
+</main>
+
+<footer>
+  <p>Farhan Naveed and Esha Abdullah. CS-245 Machine Learning, BSCS-14D, NUST, Fall 2026.</p>
+</footer>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
