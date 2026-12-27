@@ -1,0 +1,6 @@
+,"All poets, dataset 1","All poets, merged","First four poets, dataset 1","First four poets, merged"
+Naive Bayes,0.7184,0.8182,0.9025,0.883
+KNN,0.5987,0.5987,0.7521,0.6825
+Random Forest,0.5831,0.6053,0.7326,0.6797
+Logistic Regression,0.714,0.816,0.8969,0.8719
+Linear SVM,0.714,0.8182,0.8969,0.8719
