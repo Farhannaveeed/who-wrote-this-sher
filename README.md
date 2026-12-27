@@ -74,6 +74,20 @@ Both were collected from rekhta.org. The raw datasets are not in this repository
 
 The files are read as pairs of lines, cleaned and joined. Couplets that are in both datasets are kept once. This gives 7,610 couplets from 885 ghazals. For the first four poets the second dataset adds only 33 new couplets. Its main use is the two extra poets, which add 1,452.
 
+### What the merge adds
+
+Every model was trained again on dataset 1 only and tested on the same test ghazals. Accuracy with three couplets:
+
+| Model | All six poets, dataset 1 only | All six poets, merged | First four poets, dataset 1 only | First four poets, merged |
+|---|---|---|---|---|
+| Naive Bayes | 0.718 | 0.818 | 0.903 | 0.883 |
+| KNN | 0.599 | 0.599 | 0.752 | 0.682 |
+| Random Forest | 0.583 | 0.605 | 0.733 | 0.680 |
+| Logistic Regression | 0.714 | 0.816 | 0.897 | 0.872 |
+| Linear SVM | 0.714 | 0.818 | 0.897 | 0.872 |
+
+Without dataset 2 the models never learn Dagh and Firaq, so they always get them wrong. On the first four poets alone the accuracy goes down, because there are two more names to confuse them with.
+
 ## Limitations
 
 - Any other poet still gets one of the six names.
