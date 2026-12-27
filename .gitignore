@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+!web/data/
+results/models/
+.vercel/
