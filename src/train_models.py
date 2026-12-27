@@ -96,7 +96,24 @@ def f1_per_poet(trained, test):
     }, index=config.POETS).T
 
 
-def save(trained, best_params, chosen, validation, one, three, per_poet):
+def merge_effect(trained, train, test):
+    # every model is trained again on the training couplets of dataset 1 only,
+    # with the same settings, and tested on the same test couplets
+    only_first = train[train.source == 1]
+    four = test[test.poet.isin(config.DATASET1)]
+    rows = {}
+    for name, model in trained.items():
+        first = clone(model).fit(only_first.text, only_first.poet)
+        rows[name] = {
+            'All poets, dataset 1': accuracy_score(test.poet, first.predict(test.text)),
+            'All poets, merged': accuracy_score(test.poet, model.predict(test.text)),
+            'First four poets, dataset 1': accuracy_score(four.poet, first.predict(four.text)),
+            'First four poets, merged': accuracy_score(four.poet, model.predict(four.text)),
+        }
+    return pd.DataFrame(rows).T
+
+
+def save(trained, best_params, chosen, validation, one, three, per_poet, merge_one, merge_three):
     for name, model in trained.items():
         with open(config.MODELS_DIR / f"{name.replace(' ', '_').lower()}.pkl", 'wb') as f:
             pickle.dump(model, f)
@@ -104,6 +121,8 @@ def save(trained, best_params, chosen, validation, one, three, per_poet):
     one.round(4).to_csv(config.RESULTS_DIR / 'comparison_1_couplet.csv')
     three.round(4).to_csv(config.RESULTS_DIR / 'comparison_3_couplets.csv')
     per_poet.round(4).to_csv(config.RESULTS_DIR / 'f1_per_poet.csv')
+    merge_one.round(4).to_csv(config.RESULTS_DIR / 'merge_effect_1_couplet.csv')
+    merge_three.round(4).to_csv(config.RESULTS_DIR / 'merge_effect_3_couplets.csv')
     with open(config.RESULTS_DIR / 'best_params.json', 'w') as f:
         json.dump({'chosen_model': chosen, 'params': best_params}, f, indent=2)
 
@@ -134,7 +153,10 @@ def main():
     one, three = compare(models, test), compare(models, test3)
     print('\nOne couplet\n', one.round(3))
     print('\nThree couplets\n', three.round(3))
-    save(trained, best_params, chosen, validation, one, three, f1_per_poet(trained, test3))
+    merge_one, merge_three = merge_effect(trained, train, test), merge_effect(trained, train, test3)
+    print('\nWithout and with dataset 2, three couplets\n', merge_three.round(3))
+    save(trained, best_params, chosen, validation, one, three, f1_per_poet(trained, test3),
+         merge_one, merge_three)
 
 
 if __name__ == '__main__':
