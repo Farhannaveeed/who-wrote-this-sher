@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | Who Wrote This Sher?</title>
+<meta name="description" content="How the datasets were merged and how the models were trained and tested.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="index.html"><span lang="ur" dir="rtl">کس کا شعر</span> Who Wrote This Sher?</a>
+  <nav aria-label="Pages">
+    <a href="index.html">Find a poet</a>
+    <a href="results.html">Results</a>
+    <a href="method.html" aria-current="page">Method</a>
+  </nav>
+</header>
+
+<main id="main">
+<h1>Method</h1>
+<p class="intro">The project runs in six steps, and each step is one Python file. <code>python run_all.py</code> runs them in order.</p>
+<p id="error" class="error" role="alert" hidden></p>
+
+<ol class="steps" start="0">
+  <li>
+    <h2>Download</h2><p class="file">src/download.py</p>
+    <div>
+      <p>Two public datasets. <a href="https://github.com/Fizza-Rubab/Poet-Ghazal-Dataset">Poet-Ghazal-Dataset</a> by Fizza Rubab has one file for each poet. <a href="https://github.com/amir9ume/urdu_ghazals_rekhta">urdu_ghazals_rekhta</a> by Amir Raza has one file for each ghazal. Both were collected from rekhta.org.</p>
+    </div>
+  </li>
+  <li>
+    <h2>Clean and merge</h2><p class="file">src/data_pipeline.py</p>
+    <div>
+      <p>Vowel marks and punctuation are removed. Pen names are removed too, because a poet often signs the last couplet. A couplet that is in both datasets is kept once, even if it was typed with different spaces.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Couplets in each dataset"><table id="merge"></table></div>
+      <p>For the first four poets the second dataset added only 33 couplets. Its real use is Dagh and Firaq, who are not in the first one.</p>
+    </div>
+  </li>
+  <li>
+    <h2>Split and features</h2><p class="file">src/features.py</p>
+    <div>
+      <p>The couplets of a ghazal all end in the same words. If some are in training and some in testing, a model can match the ending without learning anything about the poet. So a whole ghazal goes to one side or the other.</p>
+      <table id="checks" class="bars-table"></table>
+      <p>The random split looks 12 points better, but that is only the matching endings. The text is then turned into TF-IDF values of words, word pairs and groups of 2 to 5 letters.</p>
+    </div>
+  </li>
+  <li>
+    <h2>Train and compare</h2><p class="file">src/train_models.py</p>
+    <div>
+      <p>Naive Bayes, KNN, Random Forest, Logistic Regression and Linear SVM, with settings picked by cross validation on the training ghazals. The same step is also <a href="https://github.com/Farhannaveeed/who-wrote-this-sher/blob/main/notebooks/model_comparison.ipynb">a notebook</a> with every output shown.</p>
+    </div>
+  </li>
+  <li>
+    <h2>Evaluate</h2><p class="file">src/evaluate.py</p>
+    <div>
+      <p>The chosen model is checked for each poet and for one to six couplets. These numbers are on the <a href="results.html">results page</a>.</p>
+    </div>
+  </li>
+  <li>
+    <h2>Website</h2><p class="file">src/export_web.py</p>
+    <div>
+      <p>The trained model is saved as a JSON file and runs in your browser. What you paste is not sent anywhere.</p>
+    </div>
+  </li>
+</ol>
+
+<section class="limits">
+  <h2>What it cannot do</h2>
+  <ul>
+    <li>A sher by any other poet still gets one of these six names.</li>
+    <li>It cannot read Roman Urdu.</li>
+    <li>One couplet alone is wrong about one time in three.</li>
+    <li>The random couplets never show Faiz or Firaq, because their poems are still under copyright.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site">
+  <p>Farhan Naveed and Esha Abdullah, BSCS-14D, NUST. Project for CS-245 Machine Learning, Fall 2026.</p>
+  <p><a href="https://github.com/Farhannaveeed/who-wrote-this-sher">Source code on GitHub</a></p>
+</footer>
+<script src="results.js"></script>
+</body>
+</html>

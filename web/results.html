@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results | Who Wrote This Sher?</title>
+<meta name="description" content="How five models did on 1,524 couplets they had not seen.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="index.html"><span lang="ur" dir="rtl">کس کا شعر</span> Who Wrote This Sher?</a>
+  <nav aria-label="Pages">
+    <a href="index.html">Find a poet</a>
+    <a href="results.html" aria-current="page">Results</a>
+    <a href="method.html">Method</a>
+  </nav>
+</header>
+
+<main id="main">
+<h1>Results</h1>
+<p class="intro">Logistic Regression names the right poet for 66.1% of single couplets, and 81.6% when it gets three couplets of a ghazal. All tests use ghazals that were kept out of training.</p>
+<p id="error" class="error" role="alert" hidden></p>
+
+<section>
+  <h2>Five models, same test ghazals</h2>
+  <div id="models-chart" class="dumbbell" role="img" aria-label="Accuracy of each model with one couplet and with three couplets. The same numbers are in the table below."></div>
+  <div class="table-head">
+    <p>All scores with</p>
+    <div class="choice" role="group" aria-label="Number of couplets">
+      <button type="button" data-table="one" aria-pressed="false">one couplet</button>
+      <button type="button" data-table="three" aria-pressed="true">three couplets</button>
+    </div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Scores of the models"><table id="models"></table></div>
+  <p>The top three are too close to separate. We chose Logistic Regression because its probabilities had the lowest log loss in cross validation, and this site shows probabilities. Linear SVM gives none.</p>
+</section>
+
+<section class="split">
+  <div>
+    <h2>Why more couplets help</h2>
+    <p>One couplet has about 16 words, and many of them are words every poet uses. The model was not trained again for this. It was only given more lines of the same ghazal.</p>
+    <p>Over five different splits the average is lower, 63.9% with one couplet and 78.2% with three. Our test set is a little easier than average.</p>
+  </div>
+  <table id="length" class="columns"></table>
+</section>
+
+<section>
+  <h2>Poet by poet</h2>
+  <p>With three couplets. Dagh is the hardest, and less than half of his are found.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results for each poet"><table id="poets" class="poets"></table></div>
+</section>
+
+<section>
+  <h2>Every mistake</h2>
+  <p>Each row is the real poet and each column is what the model said. Numbers in the outlined cells are correct.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Real and predicted poets"><table id="confusion" class="matrix"></table></div>
+</section>
+</main>
+
+<footer class="site">
+  <p>Farhan Naveed and Esha Abdullah, BSCS-14D, NUST. Project for CS-245 Machine Learning, Fall 2026.</p>
+  <p><a href="https://github.com/Farhannaveeed/who-wrote-this-sher">Source code on GitHub</a></p>
+</footer>
+<script src="results.js"></script>
+</body>
+</html>
