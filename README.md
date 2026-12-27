@@ -4,6 +4,8 @@ Identifying Urdu poets from their couplets. CS-245 Machine Learning project, BSC
 
 Farhan Naveed and Esha Abdullah
 
+Website: https://farhannaveeed.github.io/who-wrote-this-sher/web/
+
 ## Problem
 
 Urdu couplets are often shared online without the poet's name or with the wrong name.
@@ -27,7 +29,9 @@ notebooks/model_comparison.ipynb  step 3 as a notebook, with all tables and char
 src/evaluate.py                   step 4: closer look at the chosen model -> results/
 src/export_web.py                 step 5: JSON for the website -> web/data/
 run_all.py                        runs steps 0 to 5 in order
-web/                              website, plain HTML, CSS and JavaScript
+web/index.html, web/tool.js       page that finds the poet
+web/results.html, web/method.html results and method pages, filled by web/results.js
+web/model.js                      the TF-IDF and Logistic Regression steps in JavaScript
 ```
 
 ## Results
