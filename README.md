@@ -4,7 +4,7 @@ Identifying Urdu poets from their couplets. CS-245 Machine Learning project, BSC
 
 Farhan Naveed and Esha Abdullah
 
-Website: https://farhannaveeed.github.io/who-wrote-this-sher/web/
+Website: https://who-wrote-this-sher-virid.vercel.app/
 
 ## Problem
 
