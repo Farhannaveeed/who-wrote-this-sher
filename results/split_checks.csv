@@ -1,0 +1,5 @@
+,Accuracy,Macro F1
+"Split by ghazal, names removed (ours)",0.6394,0.5519
+"Split by ghazal, names kept",0.6628,0.5785
+"Random split, names removed",0.7585,0.721
+"Split by ghazal, names removed, three couplets",0.7823,0.7157

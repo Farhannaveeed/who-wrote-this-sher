@@ -1,0 +1,7 @@
+,Accuracy,Precision,Recall,Macro F1,Log loss
+Always Mir (baseline),0.388,0.0647,0.1667,0.0932,
+Naive Bayes,0.8182,0.8235,0.7198,0.7551,0.8858
+KNN,0.5987,0.559,0.4566,0.4836,3.6112
+Random Forest,0.6053,0.5313,0.5354,0.508,1.4868
+Logistic Regression,0.816,0.7515,0.7516,0.7494,0.728
+Linear SVM,0.8182,0.7624,0.749,0.7531,

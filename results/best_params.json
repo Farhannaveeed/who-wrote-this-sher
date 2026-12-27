@@ -1,0 +1,20 @@
+{
+  "chosen_model": "Logistic Regression",
+  "params": {
+    "Naive Bayes": {
+      "alpha": 0.01
+    },
+    "KNN": {
+      "n_neighbors": 9
+    },
+    "Random Forest": {
+      "min_samples_leaf": 5
+    },
+    "Logistic Regression": {
+      "C": 1
+    },
+    "Linear SVM": {
+      "C": 0.1
+    }
+  }
+}

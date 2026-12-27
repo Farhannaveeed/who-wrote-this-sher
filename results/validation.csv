@@ -1,0 +1,6 @@
+,CV macro F1,CV log loss
+Naive Bayes,0.5491,1.709
+KNN,0.3845,3.869
+Random Forest,0.407,1.5243
+Logistic Regression,0.5364,1.1222
+Linear SVM,0.5395,
