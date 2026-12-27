@@ -63,7 +63,7 @@ python -m http.server 8000 -d web
 
 Then open http://localhost:8000. One step can also be run alone, for example `python -m src.train_models`.
 
-To run the notebook, run steps 0 to 2 first and then open `notebooks/model_comparison.ipynb` in VS Code or Jupyter. The scikit-learn version is fixed in `requirements.txt` because Random Forest gives slightly different scores in other versions.
+To run the notebook, run steps 0 to 2 first and then open `notebooks/model_comparison.ipynb` in VS Code or Jupyter. It also runs on [Google Colab](https://colab.research.google.com/github/Farhannaveeed/who-wrote-this-sher/blob/main/notebooks/model_comparison.ipynb), where the first cell gets the project and the data. The scikit-learn version is fixed in `requirements.txt` because Random Forest gives slightly different scores in other versions.
 
 ## Datasets
 
